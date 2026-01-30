@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:uif="http://java.sun.com/jsf/facelets"
+	xmlns:b="http://bootsfaces.net/ui"
+	xmlns:c="http://java.sun.com/jstl/core">
+
+<h:head>
+	<title>MyAlert</title>
+	<link type="text/css" rel="stylesheet"
+		href="#{request.contextPath}/css/reset.css" />
+	<link type="text/css" rel="stylesheet"
+		href="#{request.contextPath}/css/custom.css" />
+	<meta http-equiv="refresh"
+		content="#{facesContext.externalContext.sessionMaxInactiveInterval};url=#{request.contextPath}/login.xhtml" />
+</h:head>
+<h:body>
+	<div id="page-wrapper">
+		<header class="clearfix">
+		<div class="logo"></div>
+		<div class="logo2"></div>
+		<div class="userdetails">
+			<h:form>
+				<p>Welcome #{loginBean.userName}</p>
+				<p:commandLink action="#{loginController.Logout}" value="Logout" />
+			</h:form>
+		</div>
+		</header>
+
+		<div class="wrapper">
+			<p:tabView>
+				<p:tab title="Configurations Details">
+					<h:form>
+					
+						<p:messages id="messages" autoUpdate="true" showDetail="true"
+							closable="true" />
+						<h:panelGroup id="main">
+							<div class="form-field">
+								<p:outputLabel value="Source " />
+								<p:selectOneMenu id="multiples" label="Select Source"
+									value="#{alertController.source}" required="true"
+									requiredMessage="Select Source">
+									<f:selectItem itemValue="" itemLabel="Select Source" />
+									<f:selectItems value="#{alertController.sourceMap}" />
+									<p:ajax
+										update="svlabel multiple severpanel assgpanel regionpanel"
+										listener="#{alertController.checkService}" />
+								</p:selectOneMenu>
+							</div>
+							<h:panelGroup id="severpanel">
+								<p:outputPanel rendered="#{alertController.enableSeverity}">
+									<div class="form-field">
+										<p:outputLabel value="Severity " id="svlabel"
+											rendered="#{alertController.enableSeverity}" />
+										<p:selectOneMenu id="multiple" label="Select Severity"
+											rendered="#{alertController.enableSeverity}"
+											value="#{alertController.incPriority}" required="true"
+											requiredMessage="Select Severity">
+											<f:selectItem itemValue="" itemLabel="Select Severity" />
+											<f:selectItems value="#{alertController.severityMap}" />
+											<p:ajax update="callbooleans smsboolean slackboolean"
+												listener="#{alertController.checkService}" />
+										</p:selectOneMenu>
+									</div>
+								</p:outputPanel>
+							</h:panelGroup>
+
+							<h:panelGroup id="assgpanel">
+								<p:outputPanel rendered="#{alertController.enableAssignGrp}">
+									<div class="form-field">
+										<p:outputLabel value="Assignment Group" />
+										<p:selectOneMenu label="Select Group" filter="true"
+											filterMatchMode="startsWith" required="true"
+											value="#{alertController.assignGrp}"
+											requiredMessage="Select Severity">
+											<f:selectItem itemValue="" itemLabel="Select Group" />
+											<f:selectItems value="#{alertController.assignMap}" />
+											<p:ajax update="callbooleans smsboolean slackboolean"
+												listener="#{alertController.checkService}" />
+										</p:selectOneMenu>
+									</div>
+								</p:outputPanel>
+							</h:panelGroup>
+
+							<h:panelGroup id="regionpanel">
+								<p:outputPanel rendered="#{alertController.enableRegion}">
+									<div class="form-field">
+										<p:outputLabel value="Support Region" />
+										<p:selectOneMenu label="Select Region" required="true"
+											value="#{alertController.supportWindow}"
+											requiredMessage="Select Support Region">
+											<f:selectItem itemValue="" itemLabel="Select Support Region" />
+											<f:selectItems value="#{alertController.regionMap}" />
+											<p:ajax update="callbooleans smsboolean slackboolean"
+												listener="#{alertController.checkService}" />
+										</p:selectOneMenu>
+									</div>
+								</p:outputPanel>
+							</h:panelGroup>
+
+							<div class="toggle-button phone clearfix">
+								<div class="phone-logo logoimage"></div>
+								<div class="logo-container">
+									<div class="yesno">
+										<label class="switch"> <h:selectBooleanCheckbox
+												styleClass="switch-input" id="callbooleans"
+												disabled="#{alertController.enableCall}"
+												value="#{alertController.callBean.enabledCall}">
+												<p:ajax listener="#{alertController.updateStatus('call')}" />
+											</h:selectBooleanCheckbox> <span class="switch-label" data-on="On" data-off="Off"></span>
+											<span class="switch-handle"></span>
+										</label>
+										<p:commandLink styleClass="config" value="Config" id="calllnk"
+											process="@form">
+											<p:ajax listener="#{alertController.ChangeStatus('call')}"
+												update="smsdlgpnl calldlgpnl messages " />
+										</p:commandLink>
+									</div>
+								</div>
+							</div>
+							<!-- toggle-button -->
+
+							<div class="toggle-button sms clearfix">
+								<div class="sms-logo logoimage"></div>
+								<div class="logo-container">
+									<div class="yesno">
+										<label class="switch"> <h:selectBooleanCheckbox
+												styleClass="switch-input" id="smsboolean"
+												disabled="#{alertController.enableSMS}"
+												value="#{alertController.smsBean.enabledSMS}">
+												<p:ajax listener="#{alertController.updateStatus('sms')}" />
+											</h:selectBooleanCheckbox> <span class="switch-label" data-on="On" data-off="Off"></span>
+											<span class="switch-handle"></span>
+										</label>
+										<p:commandLink styleClass="config" value="Config" id="smslnk"
+											process="@form">
+											<p:ajax listener="#{alertController.ChangeStatus('sms')}"
+												update="messages smsdlgpnl calldlgpnl  smsboolean" />
+										</p:commandLink>
+									</div>
+								</div>
+							</div>
+
+							<div class="toggle-button slack clearfix">
+								<div class="slack-logo logoimage"></div>
+								<div class="logo-container">
+									<div class="yesno">
+										<label class="switch"> <h:selectBooleanCheckbox
+												id="slackboolean" disabled="true" styleClass="switch-input">
+											</h:selectBooleanCheckbox> <span class="switch-label" data-on="On" data-off="Off"></span>
+											<span class="switch-handle"></span>
+										</label>
+										<p:commandLink styleClass="config" value="Config"
+											disabled="true" id="slacklnk" process="@form">
+										</p:commandLink>
+									</div>
+								</div>
+							</div>
+
+							<div class="toggle-button skype clearfix">
+								<div class="skype-logo logoimage"></div>
+								<div class="logo-container">
+									<div class="yesno">
+										<label class="switch"> <h:selectBooleanCheckbox
+												disabled="true" styleClass="switch-input">
+											</h:selectBooleanCheckbox> <span class="switch-label" data-on="On" data-off="Off"></span>
+											<span class="switch-handle"></span>
+										</label>
+										<p:commandLink styleClass="config" value="Config"
+											process="@form" disabled="true"
+											update="messages smsdlgpnl calldlgpnl fldsms fldcall" />
+									</div>
+								</div>
+							</div>
+
+							<!-- toggle-button -->
+						</h:panelGroup>
+
+						<p:outputPanel id="calldlgpnl">
+							<p:fieldset legend="Call Setting" style="margin-bottom:20px"
+								id="fldcall" rendered="#{alertController.callSetting}">
+								<div class="form-field">
+									<p:outputLabel value="Call URL" />
+									<p:inputText required="true"
+										requiredMessage="Call URL is required"
+										value="#{alertController.callBean.callUrl}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="Call Account SID" />
+									<p:inputText required="true"
+										requiredMessage="Call Account SID is required"
+										value="#{alertController.callBean.accountSid}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="Call Auth Token" />
+									<p:inputText required="true"
+										requiredMessage="Call Auth Token is required"
+										value="#{alertController.callBean.authToken}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="Call From Number" />
+									<p:inputText required="true"
+										requiredMessage="Call From Number is required"
+										value="#{alertController.callBean.fromNumber}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="Call Primary Number" />
+									<p:inputText required="true"
+										requiredMessage="Call Primary Number is required"
+										value="#{alertController.callBean.primaryNumber}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="Call Secondary Number" />
+									<p:inputText required="true"
+										requiredMessage="Call Secondary Number is required"
+										value="#{alertController.callBean.secondaryNumber}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="Call Escalation Number" />
+									<p:inputText required="true"
+										requiredMessage="Call Escalation Number is required"
+										value="#{alertController.callBean.escalationNumber}" />
+								</div>
+								<p:fieldset legend="Time Range" styleClass="timerange"
+									style="margin-bottom:20px" rendered="true">
+
+									<div class="form-field">
+										<p:outputLabel value="Start Time" />
+										<p:calendar timeOnly="true" pattern="HH:mm" required="true"
+											requiredMessage="Start Time is required"
+											value="#{alertController.callBean.startTime}"
+											timeControlType="select" />
+									</div>
+									<div class="form-field">
+										<p:outputLabel value="End Time" />
+										<p:calendar timeOnly="true" pattern="HH:mm" required="true"
+											requiredMessage="End Time is required"
+											value="#{alertController.callBean.endTime}"
+											timeControlType="select" />
+									</div>
+								</p:fieldset>
+
+								<p:commandButton value="Save" update="calldlgpnl main"
+									action="#{alertController.SaveCallDtls}" />
+							</p:fieldset>
+						</p:outputPanel>
+
+						<p:outputPanel id="smsdlgpnl">
+							<p:fieldset legend="SMS Setting" style="margin-bottom:20px"
+								id="fldsms" rendered="#{alertController.smsSetting}">
+								<div class="form-field">
+									<p:outputLabel value="SMS Account SID" />
+									<p:inputText required="true"
+										requiredMessage="SMS Account SID is required"
+										value="#{alertController.smsBean.accountSMSSid}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="SMS Auth Token" />
+									<p:inputText required="true"
+										requiredMessage="SMS Auth Token is required"
+										value="#{alertController.smsBean.authSMSToken}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="SMS From Number" />
+									<p:inputText required="true"
+										requiredMessage="SMS From Number is required"
+										value="#{alertController.smsBean.fromSMSNumber}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="SMS Primary Number" />
+									<p:inputText required="true"
+										requiredMessage="SMS Primary Number is required"
+										value="#{alertController.smsBean.primarySMSNumber}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="SMS Secondary Number" />
+									<p:inputText required="true"
+										requiredMessage="SMS Secondary Number is required"
+										value="#{alertController.smsBean.secondarySMSNumber}" />
+								</div>
+								<div class="form-field">
+									<p:outputLabel value="SMS Escalation Number" />
+									<p:inputText required="true"
+										requiredMessage="SMS Escalation Number is required"
+										value="#{alertController.smsBean.escalationSMSNumber}" />
+								</div>
+								<p:fieldset legend="Time Range" styleClass="timerange"
+									style="margin-bottom:20px" rendered="true">
+
+									<div class="form-field">
+										<p:outputLabel value="Start Time" />
+										<p:calendar timeOnly="true" pattern="HH:mm" required="true"
+											requiredMessage="Start Time is required"
+											value="#{alertController.smsBean.startTimeSMS}"
+											timeControlType="select" />
+									</div>
+									<div class="form-field">
+										<p:outputLabel value="End Time" />
+										<p:calendar timeOnly="true" pattern="HH:mm" required="true"
+											requiredMessage="End Time is required"
+											value="#{alertController.smsBean.endTimeSMS}"
+											timeControlType="select" />
+									</div>
+								</p:fieldset>
+								<p:commandButton value="Save" update=" smsdlgpnl main"
+									action="#{alertController.SaveSMSDtls}" />
+							</p:fieldset>
+						</p:outputPanel>
+					</h:form>
+				</p:tab>
+				<p:tab title="Call Configuration Report">
+
+					<b:form id="search" horizontal="true">
+						<p:outputPanel id="reportmain">
+
+							<b:formGroup>
+								<b:selectOneMenu value="#{alertReportController.filterBy}"
+									colMd="3" required="true" label="Select Filter" labelColMd="2">
+									<f:selectItem itemLabel="Select Filter" itemValue="" />
+									<f:selectItems value="#{alertReportController.filterOptions}" />
+
+								</b:selectOneMenu>
+								<b:message for="@previous" colMd="2" />
+								<b:inputText value="#{alertReportController.filterValue}"
+									colMd="2" />
+								<b:commandButton value="Search" id="reportid"
+									action="#{alertReportController.getFilterReport()}"
+									update="reportmain tableGroup" reRender="tableGroup" />
+							</b:formGroup>
+						</p:outputPanel>
+						<p:outputPanel id="tableGroup">
+
+							<c:forEach items="#{alertReportController.map}" var="mapEntry">
+								<br />
+								<br />
+								<p>
+									<h:outputText value="#{mapEntry.key}" />
+								</p>
+								<h:panelGroup binding="#{mapEntry.value}" />
+
+								<!-- </b:dataTable>	 -->
+							</c:forEach>
+
+						</p:outputPanel>
+					</b:form>
+					<!--   <h:panelGroup  id="tableGroup" binding="#{datatableManagedBean.dynamicDataTableGroup}" /> -->
+
+
+
+
+				</p:tab>
+			</p:tabView>
+		</div>
+		<div class="footerspace">&nbsp;</div>
+	</div>
+	<footer>Copyright 2004 - 2017 Accenture. All rights reserved.
+	<div class="logo3"></div>
+	</footer>
+</h:body>
+</html>

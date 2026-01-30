@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>MyAlert</title>
+	<link type="text/css" rel="stylesheet" href="#{request.contextPath}/css/reset.css" />
+	<link type="text/css" rel="stylesheet" href="#{request.contextPath}/css/custom.css" />
+	
+
+</h:head>
+<h:body>
+		<div id="page-wrapper">
+		<header class="clearfix">
+			<div class="logo"></div>
+			<div class="logo2"></div>
+		</header>
+		<div class="logincontainer">
+	<h:form>
+		<p:messages id="msgs" showDetail="true" closable="true" />
+		<p:panelGrid columns="1" style="width:100%;">
+			<p:inputText value="#{loginBean.userName}" placeholder="Username" />
+			<p:password value="#{loginBean.password}" placeholder="Password" />
+		</p:panelGrid>
+		<p:commandButton value="Login" action="#{loginController.DoLogin}"
+			update="msgs" />
+		<p:commandLink id="resetlnk" value="Reset Password"
+			onclick="PF('resetpwd').show();" process="@form" />
+	
+		<div id="resetpwd"> 
+		<p:dialog id="resetpwd" for="resetlnk" resizable="false"
+			header="Reset Password" modal="true" widgetVar="resetpwd">
+			<p:outputPanel id="optlabel">
+				<p:panelGrid columns="1" rendered="#{!loginBean.showNewPassword}" style="width:100%;">
+					<p:inputText value="#{loginBean.userId}" placeholder="UserName" />
+					<p:inputText value="#{loginBean.email}" placeholder="Registered Email" />
+					<p:outputLabel styleClass="hint center" value="Or" ></p:outputLabel>
+					<p:inputText value="#{loginBean.mobileNumber}" placeholder="Registered Mobile Number " >
+					<p:outputLabel styleClass="hint" value="(Append country code eg-'+91XXXXXXXXXX')" ></p:outputLabel></p:inputText>
+					
+					<p:inputText value="#{loginBean.otp}" placeholder="OTP"
+						rendered="#{loginBean.showOTP}" />
+					<p:commandButton value="Send OTP"
+						action="#{loginController.sendOTP}"
+						rendered="#{!loginBean.showOTP}" update="tmsg optlabel" />
+					<p:commandButton value="Confirm OTP"
+						action="#{loginController.checkOTP}"
+						rendered="#{loginBean.showOTP}" update="tmsg optlabel" />
+					<p:commandButton value="Close" onclick="PF('resetpwd').hide();" />
+				</p:panelGrid>
+				<p:panelGrid columns="1" rendered="#{loginBean.showNewPassword}">
+					<p:password value="#{loginBean.newPassword}"  placeholder="New Password" />
+					<p:password value="#{loginBean.confirmNewPassword}"  placeholder="Confirm New Password" />
+					<p:commandButton value="Update"
+						action="#{loginController.ResetPassword}" update="msgs" />
+					<p:commandButton value="Close" onclick="PF('resetpwd').hide();" />
+				</p:panelGrid>
+			</p:outputPanel>
+			<p:messages id="tmsg" showDetail="true" closable="true" />
+		</p:dialog>
+		</div>
+	</h:form>
+	</div>
+	<div class="footerspace">&nbsp;</div>
+	</div>
+	<footer>Copyright 2004 - 2017 Accenture. All rights reserved.
+	<div class="logo3"></div>
+	</footer>
+</h:body>
+</html>

@@ -1,0 +1,1 @@
+alter table heigh_priority_members add column domain varchar(200);

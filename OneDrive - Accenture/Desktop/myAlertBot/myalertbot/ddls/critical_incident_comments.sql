@@ -1,0 +1,20 @@
+CREATE TABLE `critical_incident_comments` (
+  `comment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `incident_id` varchar(255) NOT NULL,
+  `ASSGN_GRP_DTL` varchar(255) NOT NULL,
+  `application_dtl` varchar(255) DEFAULT 'default',
+  `CRITERIA_DTL` varchar(255) NOT NULL,
+  `servicenow_flag` varchar(255) DEFAULT NULL,
+  `sms_flag` varchar(255) DEFAULT NULL,
+  `call_flag` varchar(255) DEFAULT NULL,
+  `email_flag` varchar(255) DEFAULT NULL,
+  `teams_channel_flag` varchar(255) DEFAULT NULL,
+  `servicenow_processed` varchar(255) DEFAULT NULL,
+  `sms_processed` varchar(255) DEFAULT NULL,
+  `call_processed` varchar(255) DEFAULT NULL,
+  `email_processed` varchar(255) DEFAULT NULL,
+  `teams_channel_processed` varchar(255) DEFAULT NULL,
+  `comments` varchar(255) DEFAULT NULL,
+  `logged_at` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`comment_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8;

@@ -1,0 +1,2 @@
+use myalertbot;
+alter table resource_dtls add column  role varchar(10);

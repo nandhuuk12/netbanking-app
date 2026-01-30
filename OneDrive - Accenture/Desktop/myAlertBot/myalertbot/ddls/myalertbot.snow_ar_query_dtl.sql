@@ -1,0 +1,1 @@
+CREATE TABLE `snow_sr_query_detail` (`maxLastUpdatedOn` varchar(255) NOT NULL);

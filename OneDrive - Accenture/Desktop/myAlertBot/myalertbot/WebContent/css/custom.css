@@ -1,0 +1,726 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+
+.clearfix {
+	*zoom: 1
+}
+
+#page-wrapper {
+	height: auto;
+	margin: 0 auto -30px;
+	min-height: 99.8%;
+}
+
+.footerspace {
+	content: "";
+}
+
+.clearfix:before, .clearfix:after {
+	display: table;
+	line-height: 0;
+	content: ""
+}
+
+.clearfix:after {
+	clear: both
+}
+
+.center {
+	text-align: center
+}
+
+html, body {
+	height: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+body {
+	background: url('../images/bg.png') repeat 0 0;
+	font-family: arial;
+	position: relative
+}
+
+.logo {
+	width: 195px;
+	height: 79px;
+	background: url(../images/logo.png) no-repeat center center;
+	margin: 0;
+	float: left;
+}
+
+.slalogo {
+	width: 195px;
+	height: 79px;
+	background: url(../images/SLA.png) no-repeat center center;
+	margin: 0;
+	float: left;
+}
+
+.logo2 {
+	width: 380px;
+	height: 40px;
+	background: url(../images/logo_acc_tech.png) no-repeat center center;
+	margin: 0;
+	float: right;
+}
+
+.logo3 {
+	width: 274px;
+	height: 29px;
+	background: url(../images/automation_prd.png) no-repeat center center;
+	margin: 0;
+	float: right;
+}
+
+.userdetails {
+	float: right;
+	position: absolute;
+	right: 21px;
+	top: 32px;
+}
+
+.userdetails p, .userdetails a {
+	display: inline-block;
+	font-size: 13px;
+	margin-left: 10px;
+	margin-top: 30px;
+}
+
+.userdetails p {
+	border-right: 1px solid #ccc;
+	padding-right: 10px;
+}
+
+table, tr, td, thead, tbody, .ui-widget-content, .ui-panelgrid .ui-panelgrid-cell
+	{
+	border: 0;
+}
+
+header {
+	background: #fff;
+	box-shadow: 0 1px 2px #ccc;
+	padding: 5px 20px;
+}
+
+footer {
+	background: #fff;
+	color: #666;
+	text-align: center;
+	box-shadow: 0 -1px 2px #ccc;
+	line-height: 30px;
+	font-size: 12px;
+}
+
+.hint {
+	font-size: 10px;
+	color: #ccc;
+	font-style: italic;
+}
+
+.logincontainer form {
+	background: #fff;
+	width: 450px;
+	padding: 20px;
+	text-align: center;
+	border-radius: 3px;
+	margin: 20px auto;
+	box-shadow: 0px 0px 5px #666;
+}
+
+.logincontainer a {
+	font-size: 13px;
+	color: #337ab7;
+	display: inline-block;
+	margin: 10px 0 0
+}
+
+.logincontainer .ui-widget .ui-widget {
+	font-size: 14px;
+	font-weight: bold;
+}
+
+.logincontainer .ui-widget button.ui-widget {
+	color: #fff;
+}
+
+.logincontainer .ui-widget .ui-inputfield {
+	border: 1px solid #ccc;
+	box-shadow: none;
+	width: 100%;
+	line-height: 25px;
+	box-sizing: border-box;
+}
+
+.logincontainer .ui-widget-content .ui-panelgrid-cell {
+	padding: 4px 0 20px;
+}
+
+.logincontainer .ui-widget-content label.hint {
+	font-size: 10px;
+	color: #666;
+	font-style: italic;
+	width: 100%;
+	display: block;
+	text-align: left;
+}
+
+.logincontainer .ui-widget-content label.hint.center {
+	text-align: center;
+}
+
+.ui-button.ui-state-default {
+	border: 1px solid #204d74;
+	background: #286090;
+	display: inline-block;
+	color: #fff;
+	box-shadow: none;
+	text-shadow: none;
+	font-size: 15px;
+	text-transform: uppercase;
+	padding: 4px 15px;
+}
+
+.logincontainer .ui-button.ui-state-default {
+	width: 100%;
+	padding: 4px;
+}
+
+.ui-button.ui-state-default span {
+	color: #fff;
+}
+
+.ui-messages-info-icon, .ui-messages-warn-icon, .ui-messages-error-icon,
+	.ui-messages-fatal-icon, .ui-messages-error-summary {
+	display: none
+}
+
+th{
+	text-align: center;
+	background-color: #006EC7;
+	border-right: 1px solid white;
+	color : white;
+}
+
+.table > thead:first-child > tr:first-child > th{
+	padding: 1%;
+}
+
+td {
+text-align: center;
+}
+.ui-button-text-icon-left .ui-button-text {
+	padding: .3em 1em .3em 1em
+}
+
+.sla-wrapper {
+	background: #141414;
+	border-radius: 1vw 1vw 0 0;
+	margin: 20px;
+}
+
+.wrapper {
+	background: #fff;
+	padding: 15px;
+	border-radius: 3px;
+	margin: 20px;
+	box-shadow: 0px 0px 5px #666;
+}
+
+.ui-widget .ui-widget {
+	font-size: 14px;
+	color: #333;
+	font-weight: bold;
+}
+
+.ui-widget .ui-inputfield {
+	border: 1px solid #ccc;
+	box-shadow: none;
+	width: 320px;
+	line-height: 25px;
+}
+
+.ui-selectonemenu-label.ui-inputfield {
+	border: 0;
+}
+
+.form-field .ui-panelgrid-cell {
+	padding: 4px 0 20px;
+}
+
+.ui-selectonemenu .ui-selectonemenu-trigger  .ui-icon {
+	margin-top: 8px
+}
+
+.form-field .ui-selectonemenu {
+	border: 1px solid #ccc;
+	background: #ccc;
+}
+
+.form-field .ui-selectonemenu-trigger {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	box-shadow: inset 0 0 0 #fff
+}
+
+.ui-state-default, .ui-widget-content .ui-state-default,
+	.ui-widget-header .ui-state-default {
+	box-shadow: none
+}
+
+.ui-datatable-tablewrapper tbody td, .ui-datatable-tablewrapper thead th
+	{
+	border-color: #666;
+}
+
+.ui-datatable-tablewrapper thead th {
+	background: #ccc;
+	text-shadow: none
+}
+
+.ui-datatable-tablewrapper tbody td {
+	font-size: 13px;
+}
+
+#resetpwd>div {
+	width: 600px !important;
+	left: 50% !important;
+	top: 20px !important;
+	margin: 0 0 0 -300px !important;
+}
+
+#resetpwd .ui-dialog-content {
+	box-sizing: border-box;
+}
+
+/*form-field*/
+.form-field, .ui-selectonemenu {
+	position: relative;
+	vertical-align: top;
+}
+
+.form-field {
+	padding-bottom: 15px;
+}
+
+.form-field input[type="text"] {
+	color: #666;
+}
+
+.form-field select {
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	min-width: 250px;
+	color: #666;
+	font-size: 13px;
+	line-height: 35px;
+	height: 35px;
+}
+
+.form-field label {
+	width: 190px;
+	font-weight: bold;
+	line-height: 35px;
+	display: inline-block;
+	text-align: left;
+}
+
+.form-field .ui-widget .ui-inputfield {
+	width: 250px;
+	color: #666;
+	font-size: 13px;
+	height: 33px;
+}
+
+.form-field .ui-selectonemenu {
+	padding-right: 0em;
+}
+
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container input {
+	width: 240px;
+}
+
+.form-field .ui-selectonemenu .ui-selectonemenu-trigger  .ui-icon {
+	margin-left: -8px;
+}
+
+.timerange .form-field label {
+	width: 175px;
+}
+
+.form-field label.medium {
+	width: 200px;
+}
+
+.ui-fieldset.ui-widget {
+	border: 1px solid #ccc;
+}
+/*toggle button*/
+.toggle-button {
+	margin-bottom: 30px;
+	-moz-box-shadow: 0px 10px 14px -7px #999;
+	-webkit-box-shadow: 0px 10px 14px -7px #999;
+	box-shadow: 0px 10px 14px -7px #999;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0.05, #f1f1f1
+		), color-stop(1, #cbc7c7));
+	background: -moz-linear-gradient(top, #f1f1f1 5%, #cbc7c7 100%);
+	background: -webkit-linear-gradient(top, #f1f1f1 5%, #cbc7c7 100%);
+	background: -o-linear-gradient(top, #f1f1f1 5%, #cbc7c7 100%);
+	background: -ms-linear-gradient(top, #f1f1f1 5%, #cbc7c7 100%);
+	background: linear-gradient(to bottom, #f1f1f1 5%, #cbc7c7 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#f1f1f1',
+		endColorstr='#cbc7c7', GradientType=0);
+	background-color: #f1f1f1;
+	border: 1px solid #ddd;
+	overflow: hidden;
+	-moz-border-radius: 8px;
+	-webkit-border-radius: 8px;
+	border-radius: 8px;
+	display: inline-block;
+	color: #ffffff;
+	font-family: Arial;
+	font-size: 20px;
+	font-weight: bold;
+	text-decoration: none;
+	text-shadow: 0px 1px 0px #3d768a;
+	position: relative;
+	width: 280px;
+	height: 100px;
+	vertical-align: top;
+}
+
+.toggle-button>.logoimage {
+	width: 150px;
+	height: 100px;
+	display: inline-block;
+}
+
+.skype-logo {
+	background: url('../images/skype.png') no-repeat 9px -17px;
+}
+
+.twitter-logo {
+	background: url('../images/twitter.png') no-repeat 10px 27px;
+}
+
+.slack-logo {
+	background: url('../images/slack.png') no-repeat 10px 27px;
+}
+
+.twilio-logo {
+	background: url('../images/twilio.png') no-repeat 10px 27px;
+}
+
+.phone-logo {
+	background: url('../images/phone.png') no-repeat 10px 27px;
+}
+
+.sms-logo {
+	background: url('../images/sms.png') no-repeat 10px 27px;
+}
+
+.logo-container {
+	width: 122px;
+	height: 99px;
+	border-radius: 0 8px 8px 0;
+	vertical-align: top;
+	background: #ccc;
+	display: inline-block;
+	border-left: 1px solid #666;
+	text-align: center
+} /*button*/
+.yesno {
+	padding: 8px 5px 5px 7px;
+}
+
+.switch {
+	position: relative;
+	display: block;
+	vertical-align: top;
+	width: 100px;
+	height: 30px;
+	padding: 3px;
+	margin: 0 10px 10px 0;
+	background: linear-gradient(to bottom, #eeeeee, #FFFFFF 25px);
+	background-image: -webkit-linear-gradient(top, #eeeeee, #FFFFFF 25px);
+	border-radius: 18px;
+	-moz-box-shadow: inset 0px 0px 15px 3px #ccc;
+	-webkit-box-shadow: inset 0px 0px 15px 3px #ccc;
+	box-shadow: inset 0px 0px 15px 3px #888;
+	cursor: pointer;
+	box-sizing: content-box;
+}
+
+.switch-input {
+	position: absolute;
+	top: 0;
+	left: 0;
+	opacity: 0;
+}
+
+.switch-label {
+	position: relative;
+	display: block;
+	height: inherit;
+	font-size: 10px;
+	text-transform: uppercase;
+	background: #eceeef;
+	border-radius: inherit;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 0 2px
+		rgba(0, 0, 0, 0.15);
+}
+
+.switch-label:before, .switch-label:after {
+	position: absolute;
+	top: 50%;
+	margin-top: -.5em;
+	line-height: 1;
+	-webkit-transition: inherit;
+	-moz-transition: inherit;
+	-o-transition: inherit;
+	transition: inherit;
+}
+
+.switch-label:before {
+	content: attr(data-off);
+	right: 11px;
+	color: #aaaaaa;
+	text-shadow: 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.switch-label:after {
+	content: attr(data-on);
+	left: 11px;
+	color: #FFFFFF;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.2);
+	opacity: 0;
+}
+
+.switch-input:checked ~ .switch-label {
+	background: #31a84b;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 0 3px
+		rgba(0, 0, 0, 0.2);
+}
+
+.switch-input:checked ~ .switch-label:before {
+	opacity: 0;
+}
+
+.switch-input:checked ~ .switch-label:after {
+	opacity: 1;
+}
+
+.switch-handle {
+	position: absolute;
+	top: 4px;
+	left: 4px;
+	width: 28px;
+	height: 28px;
+	border-radius: 100%;
+	box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.skype .switch-handle {
+	background: url('../images/skype-handler.png') no-repeat center center
+		#fff;
+}
+
+.twitter .switch-handle {
+	background: url('../images/twitter-handler.png') no-repeat center center
+		#fff;
+}
+
+.twilio .switch-handle {
+	background: url('../images/twilio-handler.png') no-repeat center center
+		#fff;
+}
+
+.phone .switch-handle {
+	background: url('../images/phone-handler.png') no-repeat center center
+		#fff;
+}
+
+.sms .switch-handle {
+	background: url('../images/sms-handler.png') no-repeat center center
+		#fff;
+}
+
+.slack .switch-handle {
+	background: url('../images/slack-handler.png') no-repeat center center
+		#fff;
+}
+
+.switch-input:checked ~ .switch-handle {
+	left: 74px;
+	box-shadow: -1px 1px 5px rgba(0, 0, 0, 0.2);
+} /* Transition========================== */
+.switch-label, .switch-handle {
+	transition: All 0.3s ease;
+	-webkit-transition: All 0.3s ease;
+	-moz-transition: All 0.3s ease;
+	-o-transition: All 0.3s ease;
+}
+
+.config {
+	-moz-box-shadow: 0px 10px 14px -7px #999;
+	-webkit-box-shadow: 0px 10px 14px -7px #999;
+	box-shadow: 0px 10px 14px -7px #999;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0.05, #ededed
+		), color-stop(1, #dfdfdf));
+	background: -moz-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+	background: -webkit-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+	background: -o-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+	background: -ms-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+	background: linear-gradient(to bottom, #ededed 5%, #dfdfdf 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ededed',
+		endColorstr='#dfdfdf', GradientType=0);
+	background-color: #ededed;
+	-moz-border-radius: 6px;
+	-webkit-border-radius: 6px;
+	border-radius: 6px;
+	border: 1px solid #dcdcdc;
+	display: inline-block;
+	cursor: pointer;
+	color: #777777;
+	font-family: Arial;
+	font-size: 15px;
+	font-weight: bold;
+	padding: 6px 24px;
+	text-decoration: none;
+	text-shadow: 0px 1px 0px #ffffff;
+}
+
+.config:hover {
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0.05, #dfdfdf
+		), color-stop(1, #ededed));
+	background: -moz-linear-gradient(top, #dfdfdf 5%, #ededed 100%);
+	background: -webkit-linear-gradient(top, #dfdfdf 5%, #ededed 100%);
+	background: -o-linear-gradient(top, #dfdfdf 5%, #ededed 100%);
+	background: -ms-linear-gradient(top, #dfdfdf 5%, #ededed 100%);
+	background: linear-gradient(to bottom, #dfdfdf 5%, #ededed 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#dfdfdf',
+		endColorstr='#ededed', GradientType=0);
+	background-color: #dfdfdf;
+}
+
+.config:active {
+	position: relative;
+	top: 1px;
+}
+
+div#ui-datepicker-div {
+	width: 320px;
+	border: 1px solid #CCC;
+}
+
+table.ui-fileupload-files {
+	width: 430px;
+}
+
+
+
+.green{
+	color: #17f700;
+}
+.red{
+color:red;
+}
+.amber{
+color:#FFBF00;
+}
+
+.Blink {
+  animation: blinker 0.2s cubic-bezier(.5, 0, 1, 1) infinite alternate;  
+}
+@keyframes blinker {  
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.panelGridTable input { 
+    border: 1px;
+    border-style: inset;
+}
+.left  {
+    text-align: left;
+}
+.right  {
+    text-align: right;
+}
+.center  {
+    text-align: center;
+}
+
+/* new changes done on 27-6-2018 */
+.dot {
+	height: 18px;
+    width: 18px; 
+    border-radius: 50%;
+    display: inline-block;
+ 	margin-bottom: 10px;
+ 	padding-top: 18px;
+ 	padding-left:5px;
+}
+.id-active {
+	   background-color: #14db01;
+	   color: white;
+}
+.id-notactive{
+	 background-color: #bbb;
+	 color: #828282;
+}
+
+	.primary{
+	color: #15e300;
+	font-size: 15px;
+    font-weight: bold;
+	}
+	.secondary{
+	color:  #f39100;
+	font-size: 15px;
+    font-weight: bold;
+	}
+	.escalate{
+	color : #ff1a1a;
+	font-size: 15px;
+    font-weight: bold;
+	}
+	/* end */
+	
+	div.dataTables_wrapper div.dataTables_length label {
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+    color: white;
+}
+
+ 
+
+	div.dataTables_wrapper div.dataTables_info {
+	    padding-top: 8px;
+	    white-space: nowrap;
+	    color: white;
+	}
+	
+	 
+	
+	div.dataTables_wrapper div.dataTables_filter label {
+	    font-weight: normal;
+	    white-space: nowrap;
+	    text-align: left;
+	    color: white;
+	}
+	
+	.table-bordered > thead > tr > th, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td {
+       border: 1px solid #ddd !important;
+    }
+    
+    .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td, .table-bordered > tfoot > tr > td {
+       border-top: 1px solid #ddd;
+       border-right: 0px solid #ddd !important;
+	}
+
+}

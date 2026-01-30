@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS `assignment_groups`;
+CREATE TABLE `assignment_groups` (
+  `ASSIGNMENT_GROUP` varchar(255) NOT NULL,
+  `BUNDLE` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`ASSIGNMENT_GROUP`)
+)

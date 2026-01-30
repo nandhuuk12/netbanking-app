@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	      xmlns:b="http://bootsfaces.net/ui"
+	      xmlns:uif="http://xmlns.jcp.org/jsf/facelets">
+	
+
+<h:head>
+	<title>MyAlert</title>
+	<link type="text/css" rel="stylesheet"
+		href="#{request.contextPath}/css/reset.css" />
+	<link type="text/css" rel="stylesheet"
+		href="#{request.contextPath}/css/custom.css" />
+	
+<script type="text/javascript">
+//<![CDATA[
+function playSound() {
+	var alertSoundId = document.getElementById('form1:alertSoundID');
+
+if(alertSoundId){
+console.log(alertSoundId.value);
+var audioID = document.getElementById("alertAudioId");
+if(alertSoundId.value === "true" && audioID){
+audioID.play();
+}
+}
+
+ }
+
+
+//]]>
+
+</script>		
+		
+	<!-- <meta http-equiv="refresh"
+		content="#{facesContext.externalContext.sessionMaxInactiveInterval};url=#{request.contextPath}/login.xhtml" /> -->
+</h:head>
+<h:body onload="playSound()" style="background-color: #303030;">
+	<div id="page-wrapper">
+		<header class="clearfix"
+			style="padding: 0; background-color: black; box-shadow: none;">
+		<img src="../images/logoacc.png"
+			style="padding: 1%; float: left; height: 5vw;" />
+		<p
+			style="color: white; float: left; padding-top: 1%; font-size: 2.5vw;">
+			&#124;</p>
+		<img src="../images/logo.png"
+			style="padding: 1%; float: left; height: 4.8vw;" /> <img
+			src="../images/logoroche.png"
+			style="padding: 1%; float: right; height: 5vw;" />
+		<div class="logo2"></div>
+		<div class="userdetails"></div>
+		</header>
+
+		<div class="sla-wrapper">
+
+			<audio id="alertAudioId"> <source
+				src="#{request.contextPath}/resources/audio/tone24.wav" /> </audio>
+			<h:form id="form1">
+
+				<p:poll interval="30" update="tbl,page_rows,alertSoundID"
+					listener="#{alertTrackingController.fetchIncidentList}"
+					oncomplete="playSound()" />
+				<h:panelGroup>
+					<h:outputLabel
+						value="#{alertTrackingController.offset} to #{alertTrackingController.endLimit} of #{alertTrackingController.count}"
+						id="page_rows" style="float:right;color:white;padding:7px" />
+
+				</h:panelGroup>
+				<h:inputHidden value="#{alertTrackingController.soundAlert}"
+					id="alertSoundID" />
+
+				<br />
+				<br />
+
+				<b:dataTable var="incident" style="color:white;"
+					value="#{alertTrackingController.incidents}" id="tbl"
+					style-class="table noHeader form1tblTable">
+					<b:dataTableColumn label='' header-style="font-size: 1.1vw; font-weight: 700;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+
+						<uif:fragment rendered="#{incident.RAGStatus == 'R'}">
+
+							<span class="fa fa-circle red Blink"></span>
+						</uif:fragment>
+
+						<uif:fragment rendered="#{incident.RAGStatus == 'A'}">
+							<span class="fa fa-circle amber Blink"></span>
+						</uif:fragment>
+
+						<uif:fragment rendered="#{incident.RAGStatus == 'G'}">
+
+							<span class="fa fa-circle green Blink"></span>
+						</uif:fragment>
+
+
+					</b:dataTableColumn>
+					<b:dataTableColumn  header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+        Incident Number
+        </f:facet>
+						<h:outputText value="#{incident.number}" />
+					</b:dataTableColumn>
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+        Application Group
+        </f:facet>
+						<h:outputText value="#{incident.applicationGroup}" />
+					</b:dataTableColumn>
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+        Assignment Group
+        </f:facet>
+						<h:outputText value="#{incident.assignedGroup}" />
+					</b:dataTableColumn>
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+       Priority
+       </f:facet>
+						<h:outputText value="#{incident.priority}" />
+					</b:dataTableColumn>
+					
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+       						Status
+       					</f:facet>
+						<h:outputText value="#{incident.incident_state}" />
+					</b:dataTableColumn>
+
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+       						Primary Alert Status
+       					</f:facet>
+						<!-- <h:outputText value="#{incident.numberLevel}" /> -->
+						<uif:fragment rendered="#{incident.levelValue== 1}">
+							<span class="primary">Level 1</span>
+						</uif:fragment>
+						<uif:fragment rendered="#{incident.levelValue== 2}">
+							<span class="secondary">Level 2</span>
+						</uif:fragment>
+						<uif:fragment rendered="#{incident.levelValue >= 3}">
+							<h:outputText value="#{incident.numberLevel}" styleClass="escalate" />
+						</uif:fragment>
+					</b:dataTableColumn>
+
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+       Resolution Alert Status
+       </f:facet>
+       <!--  <h:outputText value="#{incident.alertId}" />-->
+          <uif:fragment rendered="#{incident.alertId == '0'}">
+	<span class="dot id-notactive">1</span>
+	<span class="dot id-notactive">2</span>
+	<span class="dot id-notactive">3</span>
+	<span class="dot id-notactive">4</span>
+	<span class="dot id-notactive">5</span>
+	</uif:fragment>
+        <uif:fragment rendered="#{incident.alertId == '1'}">
+	<span class="dot id-active">1</span>
+	<span class="dot id-notactive">2</span>
+	<span class="dot id-notactive">3</span>
+	<span class="dot id-notactive">4</span>
+	<span class="dot id-notactive">5</span>
+	</uif:fragment>
+	  <uif:fragment rendered="#{incident.alertId == '2'}">
+	<span class="dot id-active">1</span>
+	<span class="dot id-active">2</span>
+	<span class="dot id-notactive">3</span>
+	<span class="dot id-notactive">4</span>
+	<span class="dot id-notactive">5</span>	
+	</uif:fragment>
+	  <uif:fragment rendered="#{incident.alertId == '3'}">
+	<span class="dot id-active">1</span>
+	<span class="dot id-active">2</span>
+	<span class="dot id-active">3</span>
+	<span class="dot id-notactive">4</span>
+	<span class="dot id-notactive">5</span>	
+	</uif:fragment>
+	  <uif:fragment rendered="#{incident.alertId == '4'}">
+	<span class="dot id-active">1</span>
+	<span class="dot id-active">2</span>
+	<span class="dot id-active">3</span>
+	<span class="dot id-active">4</span>
+	<span class="dot id-notactive">5</span>
+	</uif:fragment>
+		  <uif:fragment rendered="#{incident.alertId == '5'}">
+	<span class="dot id-active">1</span>
+	<span class="dot id-active">2</span>
+	<span class="dot id-active">3</span>
+	<span class="dot id-active">4</span>
+	<span class="dot id-active">5</span>
+	</uif:fragment>
+ </b:dataTableColumn>
+ 
+			
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+         Incident Ageing
+         </f:facet>
+						<h:outputText value="#{incident.ageing}" />
+					</b:dataTableColumn>
+					<b:dataTableColumn header-style="font-size: 1.0vw; font-weight: 100;" contentStyle="font-size: 12px; font-weight: 700;background:black;" orderable="false">
+						<f:facet name="header">
+         					Resolution Breach Time
+         			    </f:facet>
+						<h:outputText value="#{incident.remainingTime}" />
+					</b:dataTableColumn>
+
+
+				</b:dataTable>
+				<footer style="box-shadow: none; height: 5.0vw; background-color: white;">
+					Copyright 2019 &#64; Accenture. All rights reserved. <strong
+						style="float: right; color: white; font-size: 1.5vw; margin-right: 1%;">
+				</strong> <img src="../images/RocheImage.png"
+							   style="height: 4.5vw;float: right;left:50px;" /> </footer>
+
+			</h:form>
+
+		</div>
+	</div>
+
+	<!--<div>
+		<div class="footerspace">&nbsp;</div>
+	</div>-->
+
+</h:body>
+</html>

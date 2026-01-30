@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS `commapi_config`;
+CREATE TABLE `commapi_config` (
+  `CALL_URL` varchar(255) DEFAULT NULL,
+  `CALL_ACCOUNT_SID` varchar(255) DEFAULT NULL,
+  `CALL_AUTH_TOKEN` varchar(255) DEFAULT NULL,
+  `CALL_FROM_NUMBER` varchar(255) DEFAULT NULL
+)

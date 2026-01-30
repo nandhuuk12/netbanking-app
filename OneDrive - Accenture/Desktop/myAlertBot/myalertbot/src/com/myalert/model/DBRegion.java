@@ -1,0 +1,14 @@
+package com.myalert.model;
+
+public enum DBRegion {
+    EMEA_JOB_CHECK,
+    NALA_JOB_CHECK,
+    APAC_JOB_CHECK,
+    APAC2_JOB_CHECK,
+    EMEA_SUN_JOB_CHECK,
+    EMEA_JOB_CHECK_DB,
+    NALA_JOB_CHECK_DB,
+    APAC_JOB_CHECK_DB,
+    APAC2_JOB_CHECK_DB,
+    EMEA_SUN_JOB_CHECK_DB
+}

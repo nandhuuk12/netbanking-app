@@ -1,0 +1,21 @@
+DROP TABLE IF EXISTS `sms_config`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `sms_config` (
+  `SOURCE_DTL` varchar(255) DEFAULT NULL,
+  `CRITERIA_DTL` varchar(255) DEFAULT NULL,
+  `ASSGN_GRP_DTL` varchar(255) DEFAULT NULL,
+  `ACCOUNT_SMS_SID` varchar(255) DEFAULT NULL,
+  `AUTH_SMS_TOKEN` varchar(255) DEFAULT NULL,
+  `FROM_NUMBER_SMS` varchar(255) DEFAULT NULL,
+  `PRIMARY_NUMBER_SMS` varchar(255) DEFAULT NULL,
+  `SECONDARY_NUMBER_SMS` varchar(255) DEFAULT NULL,
+  `ESCALATION_NUMBER_SMS` varchar(255) DEFAULT NULL,
+  `UPDATED_TIME` varchar(255) DEFAULT NULL,
+  `UPDATED_USER_ID` varchar(255) DEFAULT NULL,
+  `WORK_START_TIME` varchar(255) DEFAULT NULL,
+  `WORK_END_TIME` varchar(255) DEFAULT NULL,
+  `SUPPORT_WINDOW_SMS` varchar(255) DEFAULT NULL,
+  `ENABLED` varchar(255) DEFAULT NULL
+) 
+
